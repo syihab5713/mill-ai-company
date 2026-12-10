@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MILL AI Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14171b;--pn:#1d2227;--ln:#2e353c;--tx:#e8eaec;--mu:#8d97a1;--ac:#f5c518;--ok:#4fbf7a;--bad:#e5604d}
+@media(prefers-color-scheme:light){:root{--bg:#e9ecee;--pn:#fff;--ln:#d2d7db;--tx:#1a1e22;--mu:#5b6670;--ac:#d9a800;--ok:#1f8f4e;--bad:#c8402e}}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+aside{width:212px;flex:none;background:var(--pn);border-right:1px solid var(--ln);padding:18px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:19px;padding:2px 8px 16px}.logo b{color:var(--ac)}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{all:unset;cursor:pointer;padding:9px 10px;border-radius:6px;color:var(--mu);border-left:3px solid transparent}
+nav button:hover{color:var(--tx)}nav button.on{color:var(--tx);background:var(--bg);border-left-color:var(--ac);font-weight:500}
+.side-foot{margin-top:auto;display:grid;gap:10px;color:var(--mu);font-size:13px}
+main{flex:1;padding:22px;min-width:0}
+section{display:none}section.on{display:block}
+h1{font-size:26px;margin-bottom:4px}.sub{color:var(--mu);margin-bottom:16px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:14px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.met b{display:block;font:800 26px 'Bricolage Grotesque',system-ui}.met span{color:var(--mu);font-size:13px}
+.met.hot b{color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+input,select{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;font:inherit}
+input{flex:1;min-width:180px}
+button.b{background:var(--ac);color:#14171b;border:0;border-radius:6px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer}
+button.s{background:none;color:var(--mu);border:1px solid var(--ln);border-radius:6px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,nav button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar i{display:block;height:10px;border-radius:2px;min-width:2px}
+.bar em{font-style:normal;width:52px;flex:none}
+.feed p{padding:6px 0;border-bottom:1px solid var(--ln);font-size:13px}.feed p:last-child{border:0}
+.feed small{color:var(--mu);margin-right:6px}
+.emp{cursor:pointer;display:flex;gap:10px;align-items:center}.emp.sel{border-color:var(--ac)}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--mu)}.dot.w{background:var(--ac)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.col h3{font-size:15px;margin-bottom:8px}
+.t{background:var(--bg);border:1px solid var(--ln);border-left:3px solid var(--ln);border-radius:6px;padding:9px;margin-bottom:8px}
+.t.tinggi{border-left-color:var(--bad)}.t.sedang{border-left-color:var(--ac)}.t.rendah{border-left-color:var(--ok)}
+.t small{color:var(--mu);display:block}.pg{height:5px;background:var(--ln);border-radius:3px;margin:6px 0}.pg i{display:block;height:100%;background:var(--ac);border-radius:3px}
+#cvw{position:relative;height:min(62vh,520px);border-radius:8px;overflow:hidden;border:1px solid var(--ln);background:var(--pn)}
+#cv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#st{color:var(--mu);font-size:13px;margin:8px 0}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;font-size:13px}
+@media(max-width:760px){body{flex-direction:column}aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;overflow-x:auto;padding:8px}.logo{padding:0 8px}nav{flex-direction:row}.side-foot{display:none}main{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">MILL<b>.</b>AI</div>
+  <nav id="nav">
+    <button data-v="dash" class="on">Dashboard CEO</button>
+    <button data-v="emp">AI Employees</button>
+    <button data-v="off">Virtual Office</button>
+    <button data-v="task">Task Management</button>
+  </nav>
+  <div class="side-foot">
+    <label><input type="checkbox" id="auto" style="min-width:0;flex:none"> Autopilot</label>
+    <button class="s" id="reset">Reset data</button>
+  </div>
+</aside>
+<main>
+<section id="v-dash" class="on">
+  <h1>Dashboard CEO</h1><p class="sub">Beri perintah, pantau hasil. Delapan karyawan bekerja otomatis.</p>
+  <div class="row"><input id="cmd" placeholder="Perintah untuk perusahaan, misalnya: Riset kompetitor kuartal ini"><select id="cpr"><option value="sedang">Prioritas sedang</option><option value="tinggi">Prioritas tinggi</option><option value="rendah">Prioritas rendah</option></select><button class="b" id="cgo">Tugaskan</button></div>
+  <div class="grid g4" id="mets"></div>
+  <div class="grid g2" style="margin-top:12px"><div class="card"><h3>Tugas selesai per karyawan</h3><div id="bars"></div></div><div class="card feed"><h3>Aktivitas terbaru</h3><div id="feed"></div></div></div>
+</section>
+<section id="v-emp">
+  <h1>AI Employees</h1><p class="sub">Pilih karyawan untuk melihat dan menambah tugasnya.</p>
+  <div class="grid g4" id="emps" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+  <div class="card" style="margin-top:12px"><h3 id="edn">Pilih karyawan</h3><div class="row" style="margin:10px 0"><input id="etx" placeholder="Tugas khusus untuk karyawan ini"><button class="b" id="ego">Beri tugas</button></div><div id="edl"></div></div>
+</section>
+<section id="v-off">
+  <h1>Virtual Office</h1><p class="sub">Seret untuk memutar kamera, gulir atau cubit untuk zoom. Karyawan yang punya tugas duduk dan mengetik, yang lain istirahat atau rapat.</p>
+  <div id="cvw"><canvas id="cv"></canvas></div><div id="st">Memuat 3D...</div><div class="act" id="act"></div>
+</section>
+<section id="v-task">
+  <h1>Task Management</h1><p class="sub">Antrean, sedang dikerjakan, dan selesai.</p>
+  <div class="row"><input id="ttx" placeholder="Judul tugas"><select id="tem"></select><select id="tpr"><option value="sedang">Sedang</option><option value="tinggi">Tinggi</option><option value="rendah">Rendah</option></select><button class="b" id="tgo">Tambah tugas</button></div>
+  <div class="cols" id="cols"></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const E=[["Arga","Chief of Staff","#c0392b"],["Naya","Peneliti Pasar","#d35400"],["Dimas","Engineering Lead","#2c5aa0"],["Sari","Frontend & UI","#7d8b99"],["Raka","Analis Data","#16a085"],["Lina","Konten & Brand","#8e44ad"],["Bima","Growth & Sales","#e74c3c"],["Tala","Keuangan & Legal","#b8860b"]].map((e,i)=>({id:i,n:e[0],r:e[1],c:e[2]}));
+const P={tinggi:3,sedang:2,rendah:1},K='mill-ai-v1',$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seed(){const T=[["Riset kompetitor utama",1,"tinggi"],["Rancang landing page baru",3,"sedang"],["Analisis retensi pelanggan",4,"sedang"],["Susun kalender konten Januari",5,"rendah"],["Hitung proyeksi arus kas",7,"tinggi"],["Siapkan proposal mitra",6,"sedang"],["Rapikan arsitektur API",2,"sedang"]];
+return{tasks:T.map((t,i)=>({id:i+1,title:t[0],a:t[1],pr:t[2],st:"todo",pg:0,val:5+(i*3)%15})),feed:[],rev:0,nid:T.length+1,auto:true,sel:0}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.tasks)S=seed();
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const hm=()=>new Date().toTimeString().slice(0,5);
+function log(m){S.feed.unshift({t:hm(),m});S.feed=S.feed.slice(0,30)}
+function addTask(title,a,pr){title=title.trim();if(!title)return;
+ if(a==='auto'){const l=E.map(e=>S.tasks.filter(t=>t.a==e.id&&t.st!='done').length);a=l.indexOf(Math.min(...l))}
+ S.tasks.push({id:S.nid++,title,a:+a,pr,st:'todo',pg:0,val:5+Math.floor(Math.random()*20)});log(`Tugas baru untuk ${E[a].n}: ${title}`);save();render()}
+function tick(){
+ S.tasks.filter(t=>t.st=='doing').forEach(t=>{t.pg=Math.min(100,t.pg+10+Math.floor(Math.random()*20));
+  if(t.pg>=100){t.st='done';S.rev+=t.val;log(`${E[t.a].n} menyelesaikan "${t.title}" (+Rp${t.val} jt)`)}});
+ if(S.auto)E.forEach(e=>{if(!S.tasks.some(t=>t.a==e.id&&t.st=='doing')){
+  const n=S.tasks.filter(t=>t.a==e.id&&t.st=='todo').sort((a,b)=>P[b.pr]-P[a.pr])[0];
+  if(n){n.st='doing';n.pg=0;log(`${e.n} mulai mengerjakan "${n.title}"`)}}});
+ save();render()}
+const cnt=(st,a)=>S.tasks.filter(t=>t.st==st&&(a==null||t.a==a)).length;
+function render(){
+ $('auto').checked=S.auto;
+ $('mets').innerHTML=[["Nilai dihasilkan","Rp"+S.rev+" jt",1],["Selesai",cnt('done')],["Dikerjakan",cnt('doing')],["Antrean",cnt('todo')]].map(m=>`<div class="card met ${m[2]?'hot':''}"><b>${m[1]}</b><span>${m[0]}</span></div>`).join('');
+ const mx=Math.max(1,...E.map(e=>cnt('done',e.id)));
+ $('bars').innerHTML=E.map(e=>`<div class="bar"><em>${e.n}</em><i style="width:${cnt('done',e.id)/mx*70}%;background:${e.c}"></i>${cnt('done',e.id)}</div>`).join('');
+ $('feed').innerHTML=S.feed.length?S.feed.slice(0,8).map(f=>`<p><small>${f.t}</small>${esc(f.m)}</p>`).join(''):'<p>Belum ada aktivitas. Nyalakan Autopilot atau tambah tugas.</p>';
+ $('emps').innerHTML=E.map(e=>`<div class="card emp ${S.sel==e.id?'sel':''}" data-e="${e.id}"><div class="av" style="background:${e.c}">${e.n[0]}</div><div><b>${e.n}</b><br><small style="color:var(--mu)">${e.r}</small><br><small><span class="dot ${cnt('doing',e.id)?'w':''}"></span>${cnt('doing',e.id)?'Bekerja':'Siaga'}, ${cnt('done',e.id)} selesai</small></div></div>`).join('');
+ const se=E[S.sel];$('edn').textContent=`${se.n}, ${se.r}`;
+ const el=S.tasks.filter(t=>t.a==se.id);$('edl').innerHTML=el.length?el.map(t=>`<div class="t ${t.pr}"><b>${esc(t.title)}</b><small>${t.st=='todo'?'Antrean':t.st=='doing'?'Dikerjakan '+t.pg+'%':'Selesai, Rp'+t.val+' jt'}</small></div>`).join(''):'<p style="color:var(--mu)">Belum ada tugas untuk karyawan ini.</p>';
+ const nm={todo:'Antrean',doing:'Dikerjakan',done:'Selesai'};
+ $('cols').innerHTML=['todo','doing','done'].map(s=>`<div class="card col"><h3>${nm[s]} (${cnt(s)})</h3>${S.tasks.filter(t=>t.st==s).map(t=>`<div class="t ${t.pr}"><b>${esc(t.title)}</b><small>${E[t.a].n}, prioritas ${t.pr}</small>${s=='doing'?`<div class="pg"><i style="width:${t.pg}%"></i></div>`:''}${s=='todo'?`<button class="s" data-go="${t.id}">Mulai</button> `:''}${s!='doing'?`<button class="s" data-rm="${t.id}">Hapus</button>`:''}</div>`).join('')||'<small style="color:var(--mu)">Kosong</small>'}</div>`).join('');
+ const act=$('act');if(act)act.innerHTML=ch.map(o=>`<div><span class="dot ${o.m=='work'?'w':''}"></span><b>${E[o.i].n}</b> ${{work:'mengetik di meja',rest:'istirahat di lounge',meet:'rapat di Boardroom',idle:'siaga di meja'}[o.m]}</div>`).join('')}
+// ---------- Navigasi & aksi ----------
+$('nav').onclick=e=>{const v=e.target.dataset.v;if(!v)return;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='v-'+v));
+ view=v;if(v=='off')setTimeout(()=>{if(!R)init3();render()},30)};
+let view='dash';
+$('cgo').onclick=()=>{addTask($('cmd').value,'auto',$('cpr').value);$('cmd').value=''};
+$('ego').onclick=()=>{addTask($('etx').value,S.sel,'sedang');$('etx').value=''};
+$('tgo').onclick=()=>{addTask($('ttx').value,$('tem').value,$('tpr').value);$('ttx').value=''};
+$('tem').innerHTML='<option value="auto">Otomatis</option>'+E.map(e=>`<option value="${e.id}">${e.n}</option>`).join('');
+$('emps').onclick=e=>{const c=e.target.closest('[data-e]');if(c){S.sel=+c.dataset.e;save();render()}};
+$('cols').onclick=e=>{const g=e.target.dataset.go,r=e.target.dataset.rm;
+ if(g){const t=S.tasks.find(t=>t.id==g);t.st='doing';t.pg=0;log(`${E[t.a].n} mulai mengerjakan "${t.title}"`)}
+ if(r)S.tasks=S.tasks.filter(t=>t.id!=r);save();render()};
+$('auto').onchange=e=>{S.auto=e.target.checked;save()};
+$('reset').onclick=()=>{if($('reset').dataset.c){S=seed();save();render();$('reset').textContent='Reset data';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='Klik lagi untuk yakin'}};
+// ---------- Virtual Office 3D ----------
+let R,sc,cam,ch=[],scr=[],th=.5,ph=1,di=27,desk=[],lounge=[],board=[],clk=0,dk=matchMedia('(prefers-color-scheme:dark)').matches;
+function bx(w,h,d,c,x,y,z,p){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);(p||sc).add(m);return m}
+function tag(n){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='rgba(20,23,27,.85)';g.fillRect(0,8,256,48);g.fillStyle='#f5c518';g.font='bold 30px sans-serif';g.textAlign='center';g.fillText(n,128,44);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(2.4,.6,1);return s}
+function init3(){
+ const c=$('cv');
+ if(typeof THREE=='undefined'){$('st').textContent='Pustaka 3D gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.';return}
+ try{R=new THREE.WebGLRenderer({canvas:c,antialias:true})}catch(e){$('st').textContent='Browser ini tidak mendukung WebGL, jadi tampilan 3D tidak bisa dibuka.';return}
+ sc=new THREE.Scene();sc.background=new THREE.Color(dk?0x14171b:0xdfe3e6);
+ cam=new THREE.PerspectiveCamera(45,1,.1,120);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x556070,.85));
+ const L=new THREE.DirectionalLight(0xffffff,.55);L.position.set(8,20,10);sc.add(L);
+ bx(28,.2,17,dk?0x2a3036:0xc9ced3,0,-.1,0);
+ bx(12,.02,17,0x3d3a2a,-8,.01,0);bx(9,.02,8,0x2c3b4a,9,.01,4.5);bx(28,3.4,.2,dk?0x353d45:0xaeb6bd,0,1.7,-8.4);
+ for(let i=0;i<8;i++){const x=-10.5+i*3;
+  bx(2.2,.1,1.2,0x8a6a3c,x,.8,-5.6);bx(2,.75,1,0x5a4528,x,.4,-5.6);
+  const s=bx(.95,.6,.06,0x1a1d20,x,1.25,-5.95);scr.push(s);bx(.3,.25,.1,0x333,x,.95,-5.9);
+  bx(.7,.1,.7,0x30363c,x,.55,-4.5);bx(.7,.7,.1,0x30363c,x,.95,-4.2);
+  desk.push({x:x,z:-4.7})}
+ bx(5,.15,2.6,0x6b4a2b,-8,.8,4);bx(4,.8,1.6,0x4a3320,-8,.4,4);
+ for(let i=0;i<4;i++)board.push({x:-9.8+i*1.2,z:i%2?2.3:5.7});
+ bx(4,.5,1.2,0x7a2e2e,9,.25,7);bx(4,.9,.3,0x7a2e2e,9,.75,7.5);bx(1,1.6,1,0x2a2f35,12,.8,3);bx(1,.12,1,0x3a8a4a,12,1.62,3);
+ for(let i=0;i<4;i++)lounge.push({x:7.8+i*.9,z:6.1});lounge[3]={x:11.4,z:3.9};
+ E.forEach((e,i)=>{const g=new THREE.Group();
+  bx(.55,.8,.32,e.c,0,1.05,0,g);bx(.18,.6,.22,0x2d3540,-.14,.3,0,g);bx(.18,.6,.22,0x2d3540,.14,.3,0,g);
+  bx(.14,.6,.2,e.c,-.36,1.1,0,g);bx(.14,.6,.2,e.c,.36,1.1,0,g);
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(.24,14,12),new THREE.MeshLambertMaterial({color:0xe0b48a}));hd.position.y=1.7;g.add(hd);
+  bx(.52,.1,.3,0xf5c518,0,1.5,0,g);bx(.3,.3,.04,0xf2f2f2,0,1.1,-.19,g);
+  const tg=tag(e.n);tg.position.y=2.4;g.add(tg);
+  g.position.set(desk[i].x,0,desk[i].z+3);sc.add(g);
+  ch.push({i,g,m:'idle',tg:desk[i],nx:0,lg:g.children[1],rg:g.children[2]})});
+ const c2=$('cv');let dn=0,lx=0,ly=0;
+ c2.onpointerdown=e=>{dn=1;lx=e.clientX;ly=e.clientY;c2.setPointerCapture(e.pointerId);c2.style.cursor='grabbing'};
+ c2.onpointerup=()=>{dn=0;c2.style.cursor='grab'};
+ c2.onpointermove=e=>{if(!dn)return;th-=(e.clientX-lx)*.008;ph=Math.max(.35,Math.min(1.45,ph-(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY};
+ c2.addEventListener('wheel',e=>{e.preventDefault();di=Math.max(10,Math.min(45,di+e.deltaY*.02))},{passive:false});
+ let pd=0;c2.addEventListener('touchmove',e=>{if(e.touches.length==2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)di=Math.max(10,Math.min(45,di-(d-pd)*.05));pd=d}},{passive:true});
+ c2.addEventListener('touchend',()=>pd=0);
+ $('st').textContent='Mode 3D aktif. Layar menyala biru saat karyawan sedang mengetik.';
+ clk=performance.now();loop()}
+function r3(t,dt){
+ ch.forEach(o=>{const i=o.i,work=S.tasks.some(k=>k.a==i&&k.st=='doing');
+  if(work){o.tg=desk[i];o.m='work'}
+  else if(t>o.nx){o.nx=t+10+Math.random()*10;const k=Math.random();
+   if(k<.45){o.tg=lounge[i%4];o.m='rest'}else if(k<.8){o.tg=board[i%4];o.m='meet'}else{o.tg=desk[i];o.m='idle'}}
+  const dx=o.tg.x-o.g.position.x,dz=o.tg.z-o.g.position.z,d=Math.hypot(dx,dz);
+  if(d>.1){const s=Math.min(d,2.6*dt);o.g.position.x+=dx/d*s;o.g.position.z+=dz/d*s;o.g.rotation.y=Math.atan2(dx,dz);
+   const sw=Math.sin(t*9)*.5;o.lg.rotation.x=sw;o.rg.rotation.x=-sw;o.g.position.y=Math.abs(Math.sin(t*9))*.05}
+  else{o.lg.rotation.x=o.rg.rotation.x=0;o.g.position.y=0;
+   if(o.tg===desk[i]){o.g.rotation.y=Math.PI;o.g.position.y=-.1}
+   else o.g.rotation.y=o.m=='meet'?0:Math.PI}
+  const on=o.m=='work'&&d<=.1;scr[i].material.color.set(on?(Math.sin(t*6)>0?0x4aa8ff:0x7fc4ff):0x1a1d20)});
+ cam.position.set(di*Math.sin(ph)*Math.sin(th),di*Math.cos(ph),di*Math.sin(ph)*Math.cos(th));cam.lookAt(0,1,0)}
+function loop(){requestAnimationFrame(loop);if(view!='off'||!R)return;
+ const c=$('cv'),w=c.clientWidth,h=c.clientHeight;
+ if(c.width!=w||c.height!=h){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const n=performance.now(),dt=Math.min(.05,(n-clk)/1000);clk=n;r3(n/1000,dt);R.render(sc,cam)}
+setInterval(tick,3000);setInterval(()=>{if(view=='off')render()},2500);
+render();
+</script>
+</body>
+</html>
