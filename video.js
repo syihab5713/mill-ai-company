@@ -284,6 +284,7 @@
       try { data = await res.json(); } catch (e) { }
       if (!res.ok) {
         const m = data.error?.message || 'Error ' + res.status;
+        if (res.status === 429 || /rate limit|quota|free tier/i.test(m)) throw new Error('Model video belum bisa dipakai di paket gratis Gemini (batas 0 per hari). Aktifkan penagihan di Google AI Studio, atau pakai tombol Rakit dari storyboard yang gratis.');
         throw new Error(/not found|not supported|generateContent|interactions/i.test(m) || res.status === 404 ? 'Worker Cloudflare belum diperbarui. Pasang worker.js yang baru, lalu coba lagi. (' + m.slice(0, 90) + ')' : m);
       }
       const out = (data.steps || []).filter(s => s.type === 'model_output').flatMap(s => s.content || []).find(c => c.type === 'video') || data.output_video;
