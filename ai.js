@@ -14,8 +14,8 @@
   async function ask(task) {
     const e = E[task.a];
     const body = JSON.stringify({
-      systemInstruction: { parts: [{ text: `Kamu ${e.n}, ${e.r} di perusahaan MILL.AI. Kerjakan tugas dari CEO dalam bahasa Indonesia sederhana. Langsung beri hasilnya, ringkas, tanpa markdown. Jangan mengaku sudah melakukan hal yang tidak bisa kamu lakukan.` }] },
-      contents: [{ parts: [{ text: task.title }] }]
+      systemInstruction: { parts: [{ text: `Kamu ${e.n}, ${e.r} di perusahaan MILL.AI. Kerjakan tugas dari CEO dalam bahasa Indonesia sederhana. Langsung beri hasilnya, ringkas, tanpa markdown. Jangan mengaku sudah melakukan hal yang tidak bisa kamu lakukan.` + (window.masukanUntuk?.(task.a) || '') }] },
+      contents: [{ parts: [{ text: task.prompt || task.title }] }]
     });
     let error;
     for (const model of MODELS) {
