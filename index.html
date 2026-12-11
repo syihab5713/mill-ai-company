@@ -155,7 +155,7 @@ h1,#v-video h1{font-size:1.4rem}#cvw{height:70vh}
   <div class="row"><input id="cmd" placeholder="Perintah untuk perusahaan, misalnya: Riset kompetitor kuartal ini"><select id="cpr"><option value="sedang">Prioritas sedang</option><option value="tinggi">Prioritas tinggi</option><option value="rendah">Prioritas rendah</option></select><button class="b" id="cgo">Tugaskan</button></div>
   <div class="grid g4" id="mets"></div>
   <div class="grid g2" style="margin-top:12px"><div class="card"><h3>Tugas selesai per karyawan</h3><div id="bars"></div></div><div class="card feed"><h3>Aktivitas terbaru</h3><div id="feed"></div></div></div>
-  <div class="card" style="margin-top:12px"><h3>Cadangan data</h3><p class="sub" style="margin-bottom:10px" id="bkinfo"></p><div class="row" style="margin:0"><button class="b" id="bkex">Unduh cadangan</button><button class="s" id="bkim" style="padding:8px 14px">Pulihkan dari file</button><input type="file" id="bkfile" accept="application/json,.json" hidden></div></div>
+  <div class="card" style="margin-top:12px"><h3>Cadangan data</h3><p class="sub" style="margin-bottom:10px" id="bkinfo"></p><p class="sub" style="margin-bottom:10px;font-size:.85rem">Berkas video hasil AI dan rakitan disimpan di browser ini dan tidak ikut cadangan. Unduh videonya dari menu Produksi Video.</p><div class="row" style="margin:0"><button class="b" id="bkex">Unduh cadangan</button><button class="s" id="bkim" style="padding:8px 14px">Pulihkan dari file</button><input type="file" id="bkfile" accept="application/json,.json" hidden></div></div>
 </section>
 <section id="v-emp">
   <h1>AI Employees</h1><p class="sub">Pilih karyawan untuk melihat dan menambah tugasnya.</p>
@@ -367,8 +367,8 @@ $('bkfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)retur
   location.reload()};r.readAsText(f)};
 info()})();
 </script>
-<script src="ai.js"></script>
-<script src="video.js"></script>
+<script src="ai.js?v=20261211"></script>
+<script src="video.js?v=20261211"></script>
 <script>
 (()=>{const w=document.querySelector('.tema'),set=k=>{document.documentElement.dataset.bg=k;w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===k))};
 let k='mangga';try{k=localStorage.getItem('mill-tema')||k}catch(e){}
